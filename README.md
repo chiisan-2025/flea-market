@@ -76,6 +76,8 @@ php artisan test
 
 ※ER図は `docs/erd.png`に配置しています。
 
+![ER図](docs/erd.png)
+
 ---
 
 ## メール認証の確認
