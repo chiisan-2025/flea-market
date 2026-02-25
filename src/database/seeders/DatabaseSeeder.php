@@ -22,6 +22,7 @@ class DatabaseSeeder extends Seeder
         ]);
 
         $this->call([
+            ConditionsSeeder::class,
             CategoriesSeeder::class,
             ItemsSeeder::class,
         ]);

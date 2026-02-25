@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use Illuminate\Database\Seeder;
 use App\Models\Item;
 use App\Models\User;
+use \App\Models\Condition;
 
 class ItemsSeeder extends Seeder
 {
@@ -80,14 +81,18 @@ class ItemsSeeder extends Seeder
         ];
 
         foreach ($items as $item) {
+            $conditionId = Condition::inRandomOrder()->value('id') ?? Condition::create(['name' => '新品'])->id;
+
             Item::create([
-                'user_id' => $user->id,
-                'name' => $item['name'],
-                'description' => $item['description'],
-                'price' => $item['price'],
-                'image_path' => $item['image_path'],
-                'is_sold' => false,
+            'user_id' => $user->id,
+            'name' => $item['name'],
+            'condition_id' => $conditionId,
+            'description' => $item['description'],
+            'price' => $item['price'],
+            'image_path' => $item['image_path'],
+            'is_sold' => false,
             ]);
+
         }
     }
 }
