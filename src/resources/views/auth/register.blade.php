@@ -1,3 +1,7 @@
+@extends('layouts.app')
+
+@section('content')
+
 <h1>会員登録</h1>
 
 @if ($errors->any())
@@ -35,3 +39,4 @@
 </form>
 
 <a href="{{ route('login') }}">ログインへ</a>
+@endsection

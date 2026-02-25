@@ -47,8 +47,6 @@ class ItemStoreTest extends TestCase
         ]);
 
         $response->assertStatus(302);
-            dump('Location:', $response->headers->get('Location'));
-            dump('Errors:', session('errors')?->all());
 
         // リダイレクト先（あなたのコード前提）
         $response->assertRedirect(route('profile.show', ['tab' => 'sell']));
